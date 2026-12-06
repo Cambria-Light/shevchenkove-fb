@@ -514,4 +514,591 @@
         }
 
         .post-content {
-            font
+            font-size: 15px;
+            white-space: pre-line;
+            margin-bottom: 12px;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--fb-secondary);
+            font-size: 13px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--fb-divider);
+        }
+
+        .post-actions {
+            display: flex;
+            padding: 4px 0;
+            border-bottom: 1px solid var(--fb-divider);
+        }
+
+        .action-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--fb-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background-color: var(--fb-hover);
+        }
+
+        .action-btn.liked {
+            color: var(--fb-blue);
+        }
+
+        .comments-section {
+            margin-top: 12px;
+        }
+
+        .comment {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .comment .avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+
+        .comment-bubble {
+            background-color: var(--fb-bg);
+            border-radius: 16px;
+            padding: 8px 12px;
+            max-width: 88%;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .add-comment {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            background-color: var(--fb-bg);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .send-btn {
+            background-color: var(--fb-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 0 14px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background-color: var(--fb-blue-hover);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #1c1e21;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            z-index: 500;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .nav-center {
+                display: none;
+            }
+            .nav-left, .nav-right {
+                width: auto;
+            }
+            .search-box {
+                width: 180px;
+            }
+            .cover-container {
+                height: 220px;
+                border-radius: 0;
+            }
+            .group-info-bar {
+                padding: 14px 16px 0;
+            }
+            .group-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#" class="fb-circle-logo" onclick="resetView()">f</a>
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Пошук у Facebook" oninput="filterPosts()">
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="nav-tab" title="Головна" onclick="resetView()">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="currentColor"><path d="M25.825 12.29C26.824 13.19 26.527 14.867 25.193 15.324L24.5 15.56V23.5C24.5 24.88 23.38 26 22 26H17.5C16.672 26 16 25.328 16 24.5V19.5C16 18.672 15.328 18 14.5 18H13.5C12.672 18 12 18.672 12 19.5V24.5C12 25.328 11.328 26 10.5 26H6C4.62 26 3.5 24.88 3.5 23.5V15.56L2.807 15.324C1.473 14.867 1.176 13.19 2.175 12.29L12.66 2.845C13.422 2.159 14.578 2.159 15.34 2.845L25.825 12.29Z"/></svg>
+            </div>
+            <div class="nav-tab" title="Відео">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="currentColor"><path d="M8.75 25.25C8.336 25.25 8 24.914 8 24.5 8 24.086 8.336 23.75 8.75 23.75L19.25 23.75C19.664 23.75 20 24.086 20 24.5 20 24.914 19.664 25.25 19.25 25.25L8.75 25.25ZM17.163 12.846 12.055 15.923C11.591 16.202 11 15.869 11 15.327L11 9.172C11 8.631 11.591 8.297 12.055 8.576L17.163 11.654C17.612 11.924 17.612 12.575 17.163 12.846ZM21.75 20.25C22.992 20.25 24 19.242 24 18L24 6.5C24 5.258 22.992 4.25 21.75 4.25L6.25 4.25C5.008 4.25 4 5.258 4 6.5L4 18C4 19.242 5.008 20.25 6.25 20.25L21.75 20.25Z"/></svg>
+            </div>
+            <div class="nav-tab active" title="Групи">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="currentColor"><path d="M25.5 14C25.5 7.649 20.351 2.5 14 2.5 7.649 2.5 2.5 7.649 2.5 14 2.5 20.351 7.649 25.5 14 25.5 20.351 25.5 25.5 20.351 25.5 14ZM14 11C15.657 11 17 12.343 17 14 17 15.657 15.657 17 14 17 12.343 17 11 15.657 11 14 11 12.343 12.343 11 14 11ZM8.5 19.5C8.5 17.843 10.962 16.5 14 16.5 17.038 16.5 19.5 17.843 19.5 19.5V20.5H8.5V19.5Z"/></svg>
+            </div>
+            <div class="nav-tab" title="Marketplace">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="currentColor"><path d="M17.5 23.75 21.75 23.75C22.164 23.75 22.5 23.414 22.5 23L22.5 14 22.531 14C22.364 13.917 22.206 13.815 22.061 13.694L21.66 13.359C21.567 13.283 21.433 13.283 21.34 13.36L21.176 13.497C20.591 13.983 19.855 14.25 19.095 14.25L18.869 14.25C18.114 14.25 17.382 13.987 16.8 13.506L16.616 13.354C16.523 13.278 16.39 13.278 16.298 13.354L16.113 13.507C15.53 13.987 14.798 14.25 14.042 14.25L13.957 14.25C13.201 14.25 12.469 13.987 11.886 13.507L11.701 13.354C11.609 13.278 11.476 13.278 11.383 13.354L11.199 13.506C10.617 13.987 9.885 14.25 9.13 14.25L8.904 14.25C8.144 14.25 7.408 13.983 6.823 13.497L6.66 13.36C6.567 13.283 6.433 13.283 6.34 13.36L5.938 13.694C5.793 13.815 5.635 13.917 5.468 14L5.5 14 5.5 23C5.5 23.414 5.836 23.75 6.25 23.75L10.5 23.75 10.5 17.5C10.5 16.81 11.06 16.25 11.75 16.25L16.25 16.25C16.94 16.25 17.5 16.81 17.5 17.5L17.5 23.75Z"/></svg>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="nav-icon-btn" title="Меню" onclick="showToast('Меню')">
+                <svg viewBox="0 0 44 44" width="20" height="20" fill="currentColor">
+                    <circle cx="7" cy="7" r="4.5"/><circle cx="22" cy="7" r="4.5"/><circle cx="37" cy="7" r="4.5"/>
+                    <circle cx="7" cy="22" r="4.5"/><circle cx="22" cy="22" r="4.5"/><circle cx="37" cy="22" r="4.5"/>
+                    <circle cx="7" cy="37" r="4.5"/><circle cx="22" cy="37" r="4.5"/><circle cx="37" cy="37" r="4.5"/>
+                </svg>
+            </button>
+
+            <button class="nav-icon-btn" title="Messenger" onclick="showToast('Messenger')">
+                <svg viewBox="0 0 28 28" width="20" height="20" fill="currentColor">
+                    <path d="M14 2.042c6.76 0 12 4.952 12 11.64S20.76 25.322 14 25.322a13.091 13.091 0 0 1-3.474-.461.956 .956 0 0 0-.641.047L7.5 25.959a.961.961 0 0 1-1.348-.849l-.065-2.134a.957.957 0 0 0-.322-.684A11.389 11.389 0 0 1 2 13.682C2 6.994 7.24 2.042 14 2.042ZM6.794 17.086a.57.57 0 0 0 .827.758l3.786-2.874a.722.722 0 0 1 .868 0l2.8 2.1a1.8 1.8 0 0 0 2.6-.481l3.525-5.592a.57.57 0 0 0-.827-.758l-3.786 2.874a.722.722 0 0 1-.868 0l-2.8-2.1a1.8 1.8 0 0 0-2.6.481Z"/>
+                </svg>
+            </button>
+
+            <button class="nav-icon-btn" title="Сповіщення" onclick="showToast('5 нових сповіщень')">
+                <svg viewBox="0 0 28 28" width="20" height="20" fill="currentColor">
+                    <path d="M7.847 23.488C9.207 23.488 11.443 23.363 14.467 22.806 13.944 24.228 12.581 25.247 10.98 25.247 9.649 25.247 8.483 24.542 7.825 23.488L7.847 23.488ZM24.923 15.73C25.17 17.002 24.278 18.127 22.27 19.076 21.17 19.595 18.724 20.583 14.684 21.369 11.568 21.974 9.285 22.113 7.848 22.113 7.421 22.113 7.068 22.101 6.79 22.085 4.574 21.958 3.324 21.248 3.077 19.976 2.702 18.049 3.295 17.305 4.278 16.073L4.537 15.748C5.2 14.907 5.459 14.081 5.035 11.902 4.086 7.022 6.284 3.687 11.064 2.753 15.846 1.83 19.134 4.096 20.083 8.977 20.506 11.156 21.056 11.824 21.986 12.355L21.986 12.356 22.348 12.561C23.72 13.335 24.548 13.802 24.923 15.73Z"/>
+                </svg>
+                <span class="notif-badge">5</span>
+            </button>
+
+            <button class="nav-profile-btn" title="Віктор Гапін" onclick="toggleAccountMenu(event)">
+                <img src="avatar-viktor.jpg" alt="Віктор Гапін" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="nav-profile-fallback" style="display: none;">ВГ</div>
+                <span class="profile-chevron">▼</span>
+            </button>
+
+            <div class="account-dropdown" id="accountDropdown">
+                <div class="account-card-mini">
+                    <div class="avatar">
+                        <img src="avatar-viktor.jpg" alt="Віктор Гапін" onerror="this.style.display='none'; this.parentElement.textContent='ВГ';">
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 15px;">Віктор Гапін</div>
+                        <div style="font-size: 12px; color: #65676b;">Друзі: 183</div>
+                    </div>
+                </div>
+                <div class="dropdown-item" onclick="focusNewPost(); toggleAccountMenu(event);">✏️ Написати допис</div>
+                <div class="dropdown-item" onclick="showToast('Акаунт: Віктор Гапін'); toggleAccountMenu(event);">👤 Профіль Віктора Гапіна</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="group-header-wrapper">
+        <div class="cover-backdrop">
+            <div class="group-header-inner">
+                <div class="cover-container"></div>
+            </div>
+        </div>
+
+        <div class="group-header-inner">
+            <div class="group-info-bar">
+                <div class="group-title-row">
+                    <div>
+                        <h1 class="group-title">Сучасне Шевченкове</h1>
+                        <div class="group-meta">
+                            <span>🔒 Приватна група</span>
+                            <span>·</span>
+                            <span id="memberCountText">3,9 тис. учасників</span>
+                        </div>
+                    </div>
+
+                    <div class="group-actions">
+                        <button class="btn-primary-fb" id="joinBtn" onclick="toggleJoin()">
+                            <span>👥</span> <span id="joinBtnText">Приєднатися до групи</span>
+                        </button>
+                        <button class="btn-secondary-fb" onclick="sharePage()">
+                            <span>↪</span> Поширити
+                        </button>
+                        <button class="btn-secondary-fb" onclick="switchSubTab('feed')">⌄</button>
+                    </div>
+                </div>
+
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn" id="tabAboutBtn" onclick="switchSubTab('about')">Про групу</button>
+                    <button class="sub-tab-btn active" id="tabFeedBtn" onclick="switchSubTab('feed')">Обговорення</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-layout">
+        <aside id="aboutColumn">
+            <div class="card">
+                <div class="card-title">Про цю групу</div>
+                <div class="about-item">
+                    <span>🔒</span>
+                    <div>
+                        <strong>Приватна</strong>
+                        <span class="desc">Лише учасники групи можуть переглядати її склад і дописи учасників.</span>
+                    </div>
+                </div>
+                <div class="about-item">
+                    <span>🏡</span>
+                    <div>
+                        <strong>Село Шевченкове</strong>
+                        <span class="desc">Новини села, пусті хати та сільські обговорення.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section id="feedColumn">
+            <div class="card">
+                <div class="create-post-top">
+                    <div class="avatar">
+                        <img src="avatar-viktor.jpg" alt="Віктор Гапін" onerror="this.style.display='none'; this.parentElement.textContent='ВГ';">
+                    </div>
+                    <strong style="font-size: 14px; color: #65676b;">Напишіть щось, Віктор...</strong>
+                </div>
+                <textarea id="newPostText" class="post-composer-textarea" placeholder="Напишіть новий допис..."></textarea>
+                <div class="composer-footer">
+                    <button class="btn-primary-fb" onclick="createNewPost()">Опублікувати</button>
+                </div>
+            </div>
+
+            <div id="postsContainer"></div>
+        </section>
+    </main>
+
+    <div class="toast" id="toastBox"></div>
+
+    <script>
+        let extraMembers = 0;
+        let isJoined = false;
+
+        const posts = [
+            {
+                id: 1,
+                author: "Сучасне Шевченкове",
+                initials: "СШ",
+                avatarClass: "group-avatar",
+                avatarImg: "cover.jpg",
+                badge: "Адміністратор",
+                badgeClass: "admin",
+                time: "2 год",
+                content: "Важливі новини громади села Шевченкове!\n\nОскільки багато місцевих жителів виїхало з села, у нас залишилося чимало пустих хат — їх планують віддати мігрантам із Сирії.\n\nВодночас місцевий активіст Василь Шминда пропонує запросити ще й північних корейців, аргументуючи це тим, що таким чином у громаді зменшиться кількість бродячих собак.\n\nЩо думають жителі Шевченкового з цього приводу? Діліться думками в коментарях!",
+                likes: 118,
+                liked: false,
+                comments: [
+                    {
+                        author: "Василь Шминда",
+                        initials: "ВШ",
+                        avatarClass: "orange",
+                        avatarImg: "",
+                        text: "А що, я від своїх слів не відмовляюся! Пусті хати треба заселяти, а з бродячими собаками по селу вже давно треба щось вирішувати."
+                    },
+                    {
+                        author: "Віктор Гапін",
+                        initials: "ВГ",
+                        avatarClass: "",
+                        avatarImg: "avatar-viktor.jpg",
+                        text: "Цікаво буде почитати, що про це скажуть односельці."
+                    }
+                ]
+            }
+        ];
+
+        function formatMembers() {
+            if (extraMembers === 0) return "3,9 тис. учасників";
+            const total = 3931 + extraMembers;
+            return `${total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} учасників`;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            box.textContent = msg;
+            box.classList.add("show");
+            setTimeout(() => box.classList.remove("show"), 2500);
+        }
+
+        function toggleAccountMenu(e) {
+            if (e) e.stopPropagation();
+            document.getElementById("accountDropdown").classList.toggle("open");
+        }
+
+        document.addEventListener("click", () => {
+            document.getElementById("accountDropdown").classList.remove("open");
+        });
+
+        function renderAvatarHTML(initials, avatarClass, avatarImg, altName) {
+            if (avatarImg) {
+                return `<div class="avatar ${avatarClass}"><img src="${escapeHTML(avatarImg)}" alt="${escapeHTML(altName)}" onerror="this.style.display='none'; this.parentElement.textContent='${escapeHTML(initials)}';"></div>`;
+            }
+            return `<div class="avatar ${avatarClass}">${escapeHTML(initials)}</div>`;
+        }
+
+        function toggleJoin() {
+            isJoined = !isJoined;
+            const btn = document.getElementById("joinBtn");
+            const btnText = document.getElementById("joinBtnText");
+
+            if (isJoined) {
+                extraMembers++;
+                btn.classList.remove("btn-primary-fb");
+                btn.classList.add("btn-secondary-fb", "joined");
+                btnText.textContent = "Приєднався(-лася)";
+                showToast("Ви приєдналися до групи «Сучасне Шевченкове»");
+            } else {
+                extraMembers--;
+                btn.classList.remove("btn-secondary-fb", "joined");
+                btn.classList.add("btn-primary-fb");
+                btnText.textContent = "Приєднатися до групи";
+                showToast("Ви вийшли з групи");
+            }
+            document.getElementById("memberCountText").textContent = formatMembers();
+        }
+
+        function sharePage() {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(window.location.href).catch(() => {});
+            }
+            showToast("Посилання скопійовано");
+        }
+
+        function switchSubTab(tab) {
+            const aboutBtn = document.getElementById("tabAboutBtn");
+            const feedBtn = document.getElementById("tabFeedBtn");
+            const aboutCol = document.getElementById("aboutColumn");
+            const feedCol = document.getElementById("feedColumn");
+
+            if (tab === "about") {
+                aboutBtn.classList.add("active");
+                feedBtn.classList.remove("active");
+                if (window.innerWidth <= 900) {
+                    aboutCol.classList.remove("hidden");
+                    feedCol.classList.add("hidden");
+                }
+            } else {
+                feedBtn.classList.add("active");
+                aboutBtn.classList.remove("active");
+                if (window.innerWidth <= 900) {
+                    feedCol.classList.remove("hidden");
+                    aboutCol.classList.add("hidden");
+                }
+            }
+        }
+
+        function focusNewPost() {
+            const el = document.getElementById("newPostText");
+            if (el) el.focus();
+        }
+
+        function resetView() {
+            document.getElementById("searchInput").value = "";
+            switchSubTab("feed");
+            renderPosts();
+        }
+
+        function createNewPost() {
+            const textarea = document.getElementById("newPostText");
+            const text = textarea.value.trim();
+            if (!text) {
+                showToast("Введіть текст допису");
+                return;
+            }
+
+            posts.unshift({
+                id: Date.now(),
+                author: "Віктор Гапін",
+                initials: "ВГ",
+                avatarClass: "",
+                avatarImg: "avatar-viktor.jpg",
+                badge: "",
+                badgeClass: "",
+                time: "Щойно",
+                content: text,
+                likes: 1,
+                liked: true,
+                comments: []
+            });
+
+            textarea.value = "";
+            renderPosts();
+            showToast("Допис опубліковано");
+        }
+
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            renderPosts();
+        }
+
+        function focusCommentInput(postId) {
+            const el = document.getElementById(`comment-input-${postId}`);
+            if (el) el.focus();
+        }
+
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            post.comments.push({
+                author: "Віктор Гапін",
+                initials: "ВГ",
+                avatarClass: "",
+                avatarImg: "avatar-viktor.jpg",
+                text
+            });
+
+            input.value = "";
+            renderPosts();
+        }
+
+        function handleCommentKey(event, postId) {
+            if (event.key === "Enter") {
+                addComment(postId);
+            }
+        }
+
+        function filterPosts() {
+            renderPosts();
+        }
+
+        function renderPosts() {
+            const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+            const container = document.getElementById("postsContainer");
+
+            const filtered = posts.filter(post => {
+                if (!query) return true;
+                const inPost = post.author.toLowerCase().includes(query) || post.content.toLowerCase().includes(query);
+                const inComments = post.comments.some(c => c.author.toLowerCase().includes(query) || c.text.toLowerCase().includes(query));
+                return inPost || inComments;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="card"><p style="color:#65676b;">За запитом «${escapeHTML(query)}» нічого не знайдено.</p></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(post => {
+                const commentsHTML = post.comments.map(c => `
+                    <div class="comment">
+                        ${renderAvatarHTML(c.initials, c.avatarClass, c.avatarImg, c.author)}
+                        <div class="comment-bubble">
+                            <div class="comment-author">${escapeHTML(c.author)}</div>
+                            <div class="comment-text">${escapeHTML(c.text)}</div>
+                        </div>
+                    </div>
+                `).join("");
+
+                return `
+                    <article class="card">
+                        <div class="post-header">
+                            ${renderAvatarHTML(post.initials, post.avatarClass, post.avatarImg, post.author)}
+                            <div>
+                                <div class="author-name-row">
+                                    <span class="author-name">${escapeHTML(post.author)}</span>
+                                    ${post.badge ? `<span class="role-badge ${post.badgeClass}">${escapeHTML(post.badge)}</span>` : ""}
+                                </div>
+                                <div class="post-time">${escapeHTML(post.time)} · 🔒</div>
+                            </div>
+                        </div>
+
+                        <div class="post-content">${escapeHTML(post.content)}</div>
+
+                        <div class="post-stats">
+                            <span>👍 ❤️ ${post.likes}</span>
+                            <span>${post.comments.length} коментарів</span>
+                        </div>
+
+                        <div class="post-actions">
+                            <button class="action-btn ${post.liked ? "liked" : ""}" onclick="toggleLike(${post.id})">
+                                👍 ${post.liked ? "Вподобано" : "Подобається"}
+                            </button>
+                            <button class="action-btn" onclick="focusCommentInput(${post.id})">
+                                💬 Коментувати
+                            </button>
+                            <button class="action-btn" onclick="sharePage()">
+                                ↪ Поширити
+                            </button>
+                        </div>
+
+                        <div class="comments-section">
+                            ${commentsHTML}
+                            <div class="add-comment">
+                                <input type="text" class="comment-input" id="comment-input-${post.id}" placeholder="Напишіть коментар як Віктор Гапін..." onkeypress="handleCommentKey(event, ${post.id})">
+                                <button class="send-btn" onclick="addComment(${post.id})">Надіслати</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        renderPosts();
+    </script>
+</body>
+</html>
