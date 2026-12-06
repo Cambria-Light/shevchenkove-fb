@@ -822,6 +822,7 @@
     <script>
         let extraMembers = 0;
         let isJoined = false;
+        let hasidPostPublished = false;
 
         const posts = [
             {
@@ -906,6 +907,30 @@
                 return `<div class="avatar ${avatarClass}"><img src="${escapeHTML(avatarImg)}" alt="${escapeHTML(altName)}" onerror="this.style.display='none'; this.parentElement.textContent='${escapeHTML(initials)}';"></div>`;
             }
             return `<div class="avatar ${avatarClass}">${escapeHTML(initials)}</div>`;
+        }
+
+        function containsTriggerWord(text) {
+            return /(?:^|[^\p{L}])жид\p{L}*/iu.test(text);
+        }
+
+        function triggerHasidGroupPost() {
+            if (hasidPostPublished) return;
+            hasidPostPublished = true;
+
+            posts.unshift({
+                id: Date.now() + 1,
+                author: "Сучасне Шевченкове",
+                initials: "СШ",
+                avatarClass: "group-avatar",
+                avatarImg: "cover.jpg",
+                badge: "Адміністратор",
+                badgeClass: "admin",
+                time: "Щойно",
+                content: "Оновлення щодо заселення села Шевченкове: з'явилася інформація, що хасиди теж будуть заселяти село.",
+                likes: 42,
+                liked: false,
+                comments: []
+            });
         }
 
         function toggleJoin() {
@@ -993,6 +1018,10 @@
                 comments: []
             });
 
+            if (containsTriggerWord(text)) {
+                triggerHasidGroupPost();
+            }
+
             textarea.value = "";
             renderPosts();
             showToast("Допис опубліковано");
@@ -1026,6 +1055,10 @@
                 avatarImg: "avatar-viktor.jpg",
                 text
             });
+
+            if (containsTriggerWord(text)) {
+                triggerHasidGroupPost();
+            }
 
             input.value = "";
             renderPosts();
