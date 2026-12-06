@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підслухано в Шевченковому — Facebook</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            line-height: 1.4;
+        }
+
+        /* Верхня панель навігації */
+        .navbar {
+            background-color: #ffffff;
+            height: 56px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .fb-logo {
+            color: #1877f2;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .search-bar {
+            background-color: #f0f2f5;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: #65676b;
+            font-size: 14px;
+            width: 240px;
+        }
+
+        /* Шапка групи */
+        .group-header {
+            background-color: #ffffff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .cover-photo {
+            max-width: 940px;
+            height: 240px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #4b79a1 0%, #283e51 100%);
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            position: relative;
+        }
+
+        .cover-text {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        .group-info {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px 20px;
+        }
+
+        .group-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .group-meta {
+            color: #65676b;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Основна стрічка */
+        .feed-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 12px 40px;
+        }
+
+        .post-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+            padding: 12px 16px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #1877f2;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .avatar.green { background-color: #2e7d32; }
+        .avatar.orange { background-color: #e65100; }
+        .avatar.purple { background-color: #6a1b9a; }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #050505;
+        }
+
+        .badge {
+            background-color: #e7f3ff;
+            color: #1877f2;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            font-weight: 600;
+        }
+
+        .post-time {
+            font-size: 12px;
+            color: #65676b;
+        }
+
+        .post-content {
+            font-size: 15px;
+            margin-bottom: 12px;
+            white-space: pre-line;
+        }
+
+        /* Статистика реакцій */
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #65676b;
+            font-size: 13px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ced0d4;
+        }
+
+        /* Кнопки дій */
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding: 4px 0;
+            border-bottom: 1px solid #ced0d4;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #65676b;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            flex: 1;
+            transition: background-color 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #f2f2f2;
+        }
+
+        .action-btn.liked {
+            color: #1877f2;
+        }
+
+        /* Коментарі */
+        .comments-section {
+            margin-top: 12px;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .comment .avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 13px;
+        }
+
+        .comment-bubble {
+            background-color: #f0f2f5;
+            border-radius: 16px;
+            padding: 8px 12px;
+            max-width: 88%;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+        }
+
+        /* Поле вводу нового коментаря */
+        .add-comment {
+            display: flex;
+            margin-top: 10px;
+            gap: 8px;
+        }
+
+        .comment-input {
+            flex: 1;
+            background-color: #f0f2f5;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .send-btn {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background-color: #166fe5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="fb-logo">facebook</div>
+        <div class="search-bar">🔍 Пошук у Шевченковому</div>
+    </div>
+
+    <div class="group-header">
+        <div class="cover-photo">
+            <div class="cover-text">
+                <h2>Громада села Шевченкове</h2>
+                <p>Офіційна дошка оголошень та новин</p>
+            </div>
+        </div>
+        <div class="group-info">
+            <div class="group-title">Підслухано в Шевченковому | Новини громади</div>
+            <div class="group-meta">Публічна група · 1 420 учасників</div>
+        </div>
+    </div>
+
+    <div class="feed-container">
+        
+        <!-- ПОСТ 1 -->
+        <div class="post-card">
+            <div class="post-header">
+                <div class="avatar">СР</div>
+                <div class="author-info">
+                    <div>
+                        <span class="author-name">Шевченківська сільська рада</span>
+                        <span class="badge">Адміністратор</span>
+                    </div>
+                    <span class="post-time">Вчора о 14:20 · 🌐</span>
+                </div>
+            </div>
+
+            <div class="post-content">Шановні односельці! Інформуємо вас про рішення координаційної ради громади.
+
+Оскільки за останні роки чимало наших жителів виїхало за кордон або у великі міста, на балансі громади та за згодою власників залишилося близько двадцяти порожніх будинків, які потребують догляду, щоб не руйнувалися.
+
+У межах міжнародної гуманітарної програми підтримки, наступного тижня до нашого села прибудуть 8 родин переселенців із Сирії (переважно сім'ї з дітьми та спеціалісти аграрного сектору). Їм буде надано тимчасове житло на вулицях Садовій та Степовій.
+
+Просимо поставитися з розумінням та повагою. Нам потрібні робочі руки в місцевому фермерському господарстві та діти у нашій школі, щоб її не закрили! З усіх питань звертайтеся до старостату.</div>
+
+            <div class="post-stats">
+                <span id="likes-count-1">👍 ❤️ 64</span>
+                <span id="comments-count-1">4 коментарі</span>
+            </div>
+
+            <div class="post-actions">
+                <button class="action-btn" onclick="toggleLike(1, this)">👍 Подобається</button>
+                <button class="action-btn" onclick="focusInput(1)">💬 Коментувати</button>
+            </div>
+
+            <div class="comments-section" id="comments-list-1">
+                <div class="comment">
+                    <div class="avatar green">ГМ</div>
+                    <div class="comment-bubble">
+                        <div class="comment-author">Галина Миколаївна</div>
+                        <div class="comment-text">Та й правильно! Хати стоять пусткою, бур'янами заростають. А так хоч дим із димарів піде, та й у школі класи доукомплектують.</div>
+                    </div>
+                </div>
+
+                <div class="comment">
+                    <div class="avatar orange">ОП</div>
+                    <div class="comment-bubble">
+                        <div class="comment-author">Олег Петренко</div>
+                        <div class="comment-text">А як ми з ними спілкуватися будемо? Хтось із них знає українську чи хоча б англійську? І чи підключили вже світло в хаті біля ставка?</div>
+                    </div>
+                </div>
+
+                <div class="comment">
+                    <div class="avatar">СР</div>
+                    <div class="comment-bubble">
+                        <div class="comment-author">Шевченківська сільська рада</div>
+                        <div class="comment-text">Олеже, з ними приїде перекладач на перший час, а в школі організують мовні курси. Електрику та воду в усіх будинках уже перевірили.</div>
+                    </div>
+                </div>
+
+                <div class="comment">
+                    <div class="avatar purple">ТК</div>
+                    <div class="comment-bubble">
+                        <div class="comment-author">Тетяна Ковальчук</div>
+                        <div class="comment-text">У мене залишилися дитячі речі та тро
