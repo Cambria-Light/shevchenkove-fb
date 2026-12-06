@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Підслухано в Шевченковому — Facebook</title>
+    <title>Сучасне Шевченкове | Facebook</title>
     <style>
+        :root {
+            --fb-blue: #1877f2;
+            --fb-blue-hover: #166fe5;
+            --fb-bg: #f0f2f5;
+            --fb-card: #ffffff;
+            --fb-text: #050505;
+            --fb-secondary: #65676b;
+            --fb-divider: #ced0d4;
+            --fb-hover: #f2f2f2;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,14 +24,14 @@
         }
 
         body {
-            background-color: #f0f2f5;
-            color: #1c1e21;
+            background-color: var(--fb-bg);
+            color: var(--fb-text);
             line-height: 1.4;
         }
 
-        /* Верхня панель навігації */
+        /* Верхня панель Facebook */
         .navbar {
-            background-color: #ffffff;
+            background-color: var(--fb-card);
             height: 56px;
             padding: 0 16px;
             display: flex;
@@ -29,177 +40,415 @@
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 200;
+            gap: 12px;
         }
 
-        .fb-logo {
-            color: #1877f2;
-            font-size: 28px;
-            font-weight: bold;
-            letter-spacing: -1px;
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 340px;
         }
 
-        .search-bar {
-            background-color: #f0f2f5;
+        .fb-circle-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--fb-blue);
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--fb-bg);
             border-radius: 20px;
-            padding: 8px 16px;
-            color: #65676b;
+            padding: 8px 12px;
+            width: 100%;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
             font-size: 14px;
-            width: 240px;
+            width: 100%;
+            margin-left: 6px;
+            color: var(--fb-text);
+        }
+
+        .nav-center {
+            display: flex;
+            height: 100%;
+            gap: 8px;
+        }
+
+        .nav-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+            height: 100%;
+            color: var(--fb-secondary);
+            font-size: 20px;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-tab.active {
+            color: var(--fb-blue);
+            border-bottom-color: var(--fb-blue);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fic-pill {
+            background-color: #e7f3ff;
+            color: var(--fb-blue);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 16px;
+            white-space: nowrap;
         }
 
         /* Шапка групи */
-        .group-header {
-            background-color: #ffffff;
+        .group-header-wrapper {
+            background-color: var(--fb-card);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
             margin-bottom: 16px;
         }
 
-        .cover-photo {
-            max-width: 940px;
-            height: 240px;
+        .group-header-inner {
+            max-width: 1095px;
             margin: 0 auto;
-            background: linear-gradient(135deg, #4b79a1 0%, #283e51 100%);
+        }
+
+        .cover-container {
+            width: 100%;
+            height: 320px;
             border-bottom-left-radius: 8px;
             border-bottom-right-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            background:
+                linear-gradient(to top, rgba(16, 32, 48, 0.65), rgba(16, 32, 48, 0.1)),
+                url('cover.jpg') center/cover no-repeat,
+                linear-gradient(135deg, #5b89b8 0%, #3a6073 55%, #243b4a 100%);
             display: flex;
             align-items: flex-end;
             padding: 20px;
-            color: white;
-            position: relative;
         }
 
-        .cover-text {
+        .cover-caption {
+            color: #ffffff;
             background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
             padding: 10px 16px;
             border-radius: 8px;
+            max-width: 640px;
         }
 
-        .group-info {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 16px 20px;
-        }
-
-        .group-title {
-            font-size: 24px;
+        .cover-caption h2 {
+            font-size: 20px;
             font-weight: 700;
         }
 
+        .cover-caption p {
+            font-size: 13px;
+            opacity: 0.92;
+        }
+
+        .group-info-bar {
+            padding: 16px 32px 0;
+        }
+
+        .group-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .group-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--fb-text);
+        }
+
         .group-meta {
-            color: #65676b;
-            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--fb-secondary);
+            font-size: 15px;
+            font-weight: 600;
             margin-top: 4px;
         }
 
-        /* Основна стрічка */
-        .feed-container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 0 12px 40px;
-        }
-
-        .post-card {
-            background-color: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-            margin-bottom: 16px;
-            padding: 12px 16px;
-        }
-
-        .post-header {
+        .group-actions {
             display: flex;
             align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary-fb {
+            background-color: var(--fb-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary-fb:hover {
+            background-color: var(--fb-blue-hover);
+        }
+
+        .btn-secondary-fb {
+            background-color: #e4e6eb;
+            color: var(--fb-text);
+            border: none;
+            border-radius: 6px;
+            padding: 9px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary-fb:hover {
+            background-color: #d8dadf;
+        }
+
+        .btn-secondary-fb.joined {
+            background-color: #e7f3ff;
+            color: var(--fb-blue);
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid var(--fb-divider);
+            margin-top: 16px;
+            padding-top: 4px;
+        }
+
+        .sub-tab-btn {
+            background: none;
+            border: none;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--fb-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .sub-tab-btn.active {
+            color: var(--fb-blue);
+            border-bottom-color: var(--fb-blue);
+        }
+
+        /* Основна сітка стрічки */
+        .main-layout {
+            max-width: 1030px;
+            margin: 0 auto;
+            padding: 0 16px 48px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: var(--fb-card);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
             margin-bottom: 12px;
+        }
+
+        .about-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .about-item span.desc {
+            color: var(--fb-secondary);
+            display: block;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        /* Форма створення нового поста */
+        .create-post-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .avatar {
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: #1877f2;
-            color: white;
+            background-color: var(--fb-blue);
+            color: #ffffff;
+            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            margin-right: 10px;
             flex-shrink: 0;
+            font-size: 15px;
         }
 
         .avatar.green { background-color: #2e7d32; }
         .avatar.orange { background-color: #e65100; }
         .avatar.purple { background-color: #6a1b9a; }
+        .avatar.teal { background-color: #00695c; }
 
-        .author-info {
+        .post-composer-textarea {
+            width: 100%;
+            min-height: 76px;
+            border: 1px solid #e4e6eb;
+            background-color: var(--fb-bg);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .post-composer-textarea:focus {
+            background-color: #ffffff;
+            border-color: var(--fb-blue);
+        }
+
+        .composer-footer {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .author-select {
+            border: 1px solid #ccd0d5;
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-size: 13px;
+            background-color: #ffffff;
+            color: var(--fb-text);
+        }
+
+        /* Картка поста */
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .author-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .author-name {
             font-weight: 600;
             font-size: 15px;
-            color: #050505;
         }
 
-        .badge {
-            background-color: #e7f3ff;
-            color: #1877f2;
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 6px;
+        .role-badge {
+            background-color: #e4e6eb;
+            color: var(--fb-text);
+            font-size: 12px;
             font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .role-badge.admin {
+            background-color: #e7f3ff;
+            color: var(--fb-blue);
         }
 
         .post-time {
             font-size: 12px;
-            color: #65676b;
+            color: var(--fb-secondary);
         }
 
         .post-content {
             font-size: 15px;
-            margin-bottom: 12px;
             white-space: pre-line;
+            margin-bottom: 12px;
         }
 
-        /* Статистика реакцій */
         .post-stats {
             display: flex;
             justify-content: space-between;
-            color: #65676b;
+            color: var(--fb-secondary);
             font-size: 13px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #ced0d4;
+            border-bottom: 1px solid var(--fb-divider);
         }
 
-        /* Кнопки дій */
         .post-actions {
             display: flex;
-            justify-content: space-around;
             padding: 4px 0;
-            border-bottom: 1px solid #ced0d4;
+            border-bottom: 1px solid var(--fb-divider);
         }
 
         .action-btn {
+            flex: 1;
             background: none;
             border: none;
-            color: #65676b;
-            font-weight: 600;
+            color: var(--fb-secondary);
             font-size: 14px;
+            font-weight: 600;
             padding: 8px;
             border-radius: 4px;
             cursor: pointer;
-            flex: 1;
-            transition: background-color 0.2s;
         }
 
         .action-btn:hover {
-            background-color: #f2f2f2;
+            background-color: var(--fb-hover);
         }
 
         .action-btn.liked {
-            color: #1877f2;
+            color: var(--fb-blue);
         }
 
         /* Коментарі */
@@ -209,17 +458,18 @@
 
         .comment {
             display: flex;
+            gap: 8px;
             margin-bottom: 10px;
         }
 
         .comment .avatar {
             width: 32px;
             height: 32px;
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .comment-bubble {
-            background-color: #f0f2f5;
+            background-color: var(--fb-bg);
             border-radius: 16px;
             padding: 8px 12px;
             max-width: 88%;
@@ -228,23 +478,22 @@
         .comment-author {
             font-weight: 600;
             font-size: 13px;
-            margin-bottom: 2px;
         }
 
         .comment-text {
             font-size: 14px;
+            margin-top: 2px;
         }
 
-        /* Поле вводу нового коментаря */
         .add-comment {
             display: flex;
-            margin-top: 10px;
             gap: 8px;
+            margin-top: 10px;
         }
 
         .comment-input {
             flex: 1;
-            background-color: #f0f2f5;
+            background-color: var(--fb-bg);
             border: none;
             border-radius: 20px;
             padding: 8px 14px;
@@ -253,100 +502,312 @@
         }
 
         .send-btn {
-            background-color: #1877f2;
-            color: white;
+            background-color: var(--fb-blue);
+            color: #ffffff;
             border: none;
             border-radius: 20px;
             padding: 0 14px;
             font-weight: 600;
+            font-size: 13px;
             cursor: pointer;
         }
 
         .send-btn:hover {
-            background-color: #166fe5;
+            background-color: var(--fb-blue-hover);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #1c1e21;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            z-index: 500;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 840px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .nav-center {
+                display: none;
+            }
+            .cover-container {
+                height: 220px;
+                border-radius: 0;
+            }
+            .group-info-bar {
+                padding: 14px 16px 0;
+            }
+            .group-title {
+                font-size: 22px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="navbar">
-        <div class="fb-logo">facebook</div>
-        <div class="search-bar">🔍 Пошук у Шевченковому</div>
-    </div>
-
-    <div class="group-header">
-        <div class="cover-photo">
-            <div class="cover-text">
-                <h2>Громада села Шевченкове</h2>
-                <p>Офіційна дошка оголошень та новин</p>
+    <!-- Верхня панель -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#" class="fb-circle-logo" onclick="resetView()">f</a>
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Пошук у Facebook" oninput="filterPosts()">
             </div>
         </div>
-        <div class="group-info">
-            <div class="group-title">Підслухано в Шевченковому | Новини громади</div>
-            <div class="group-meta">Публічна група · 1 420 учасників</div>
-        </div>
-    </div>
 
-    <div class="feed-container">
-        
-        <!-- ПОСТ 1 -->
-        <div class="post-card">
-            <div class="post-header">
-                <div class="avatar">СР</div>
-                <div class="author-info">
+        <div class="nav-center">
+            <div class="nav-tab active" title="Головна">🏠</div>
+            <div class="nav-tab" title="Групи">👥</div>
+            <div class="nav-tab" title="Відео">🎬</div>
+        </div>
+
+        <div class="nav-right">
+            <span class="fic-pill">AO3 Інтерактив · Шевченкове</span>
+        </div>
+    </header>
+
+    <!-- Шапка групи -->
+    <section class="group-header-wrapper">
+        <div class="group-header-inner">
+            <div class="cover-container">
+                <div class="cover-caption">
+                    <h2>Шевченків край · Село Шевченкове</h2>
+                    <p>Сільська хроніка, сусідські поради та новини громади</p>
+                </div>
+            </div>
+
+            <div class="group-info-bar">
+                <div class="group-title-row">
                     <div>
-                        <span class="author-name">Шевченківська сільська рада</span>
-                        <span class="badge">Адміністратор</span>
+                        <h1 class="group-title">Сучасне Шевченкове</h1>
+                        <div class="group-meta">
+                            <span>🔒 Приватна група</span>
+                            <span>·</span>
+                            <span id="memberCountText">3 931 учасник</span>
+                        </div>
                     </div>
-                    <span class="post-time">Вчора о 14:20 · 🌐</span>
+
+                    <div class="group-actions">
+                        <button class="btn-primary-fb" id="joinBtn" onclick="toggleJoin()">
+                            <span>👥</span> <span id="joinBtnText">Приєднатися до групи</span>
+                        </button>
+                        <button class="btn-secondary-fb" onclick="sharePage()">
+                            <span>↪</span> Поширити
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn" id="tabAboutBtn" onclick="switchSubTab('about')">Про групу</button>
+                    <button class="sub-tab-btn active" id="tabFeedBtn" onclick="switchSubTab('feed')">Обговорення</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основний контент -->
+    <main class="main-layout">
+        <!-- Ліва колонка: Про групу -->
+        <aside id="aboutColumn">
+            <div class="card">
+                <div class="card-title">Про цю групу</div>
+                <div class="about-item">
+                    <span>🔒</span>
+                    <div>
+                        <strong>Приватна</strong>
+                        <span class="desc">Місце спілкування жителів села Шевченкове та земляків.</span>
+                    </div>
+                </div>
+                <div class="about-item">
+                    <span>🏡</span>
+                    <div>
+                        <strong>Програма житла та підтримки</strong>
+                        <span class="desc">Оголошення щодо заселення порожніх садиб родинами переселенців із Сирії та облаштування побуту.</span>
+                    </div>
+                </div>
+                <div class="about-item">
+                    <span>🌾</span>
+                    <div>
+                        <strong>Громада і сусідство</strong>
+                        <span class="desc">Допомога з господарством, школою, перекладом та щоденні новини села.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Права колонка: Стрічка -->
+        <section id="feedColumn">
+            <!-- Створення нового поста -->
+            <div class="card">
+                <div class="create-post-top">
+                    <div class="avatar teal">ГС</div>
+                    <strong style="font-size: 14px; color: #65676b;">Напишіть пост у стрічку сюжету...</strong>
+                </div>
+                <textarea id="newPostText" class="post-composer-textarea" placeholder="Наприклад: підкажіть, чи потрібні робочі руки в саду чи інструменти для ремонту..."></textarea>
+                <div class="composer-footer">
+                    <select id="newPostAuthor" class="author-select">
+                        <option value="Гість села|ГС|teal|Учасник">Від імені: Гість села (читач)</option>
+                        <option value="Сільська рада|СР||Адміністратор">Від імені: Сільська рада (Адміністратор)</option>
+                        <option value="Галина Миколаївна|ГМ|green|Сусідка">Від імені: Галина Миколаївна</option>
+                        <option value="Тарек Аль-Хасан|ТХ|orange|Новий житель">Від імені: Тарек Аль-Хасан</option>
+                    </select>
+                    <button class="btn-primary-fb" onclick="createNewPost()">Опублікувати</button>
                 </div>
             </div>
 
-            <div class="post-content">Шановні односельці! Інформуємо вас про рішення координаційної ради громади.
+            <!-- Контейнер постів -->
+            <div id="postsContainer"></div>
+        </section>
+    </main>
 
-Оскільки за останні роки чимало наших жителів виїхало за кордон або у великі міста, на балансі громади та за згодою власників залишилося близько двадцяти порожніх будинків, які потребують догляду, щоб не руйнувалися.
+    <div class="toast" id="toastBox"></div>
 
-У межах міжнародної гуманітарної програми підтримки, наступного тижня до нашого села прибудуть 8 родин переселенців із Сирії (переважно сім'ї з дітьми та спеціалісти аграрного сектору). Їм буде надано тимчасове житло на вулицях Садовій та Степовій.
+    <script>
+        let membersCount = 3931;
+        let isJoined = false;
 
-Просимо поставитися з розумінням та повагою. Нам потрібні робочі руки в місцевому фермерському господарстві та діти у нашій школі, щоб її не закрили! З усіх питань звертайтеся до старостату.</div>
+        const posts = [
+            {
+                id: 1,
+                author: "Шевченківська сільська рада",
+                initials: "СР",
+                avatarClass: "",
+                badge: "Адміністратор",
+                badgeClass: "admin",
+                time: "Вчора о 14:20",
+                content: "Шановні односельці!\n\nЗа останні роки чимало жителів виїхало з села, тому на балансі громади та за згодою власників залишилося близько двох десятків порожніх хат. Щоб будинки не занепадали, а в селі не згасало життя, координаційна рада погодила тимчасове розміщення 8 родин переселенців із Сирії — переважно сімей із дітьми та фахівців сільського господарства.\n\nБудинки готують на вулицях Садовій та Степовій. На першому етапі працюватиме перекладач, а школа готує додаткові заняття для дітей. Будемо вдячні за добру сусідську підтримку.",
+                likes: 84,
+                liked: false,
+                comments: [
+                    {
+                        author: "Галина Миколаївна",
+                        initials: "ГМ",
+                        avatarClass: "green",
+                        text: "Та хоч хвіртки заскриплять біля сусідніх хат, а то трава по пояс стоїть. Діти в школу підуть — уже радість."
+                    },
+                    {
+                        author: "Олег Петренко",
+                        initials: "ОП",
+                        avatarClass: "orange",
+                        text: "А що з водою й пічками в тих хатах на Степовій? Чи встигли перевірити до приїзду?"
+                    },
+                    {
+                        author: "Шевченківська сільська рада",
+                        initials: "СР",
+                        avatarClass: "",
+                        text: "Олеже, комісія вже пройшла по всіх адресах: дрова завезли, колодязі та електрику перевірили, дрібний ремонт доробляють."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                author: "Тарек Аль-Хасан",
+                initials: "ТХ",
+                avatarClass: "orange",
+                badge: "Новий житель",
+                badgeClass: "",
+                time: "Сьогодні о 10:15",
+                content: "Вітаємо громаду Шевченкового! Дякуємо за ключі від будинку на Садовій і за теплий прийом. У нас у Сирії була невелика ділянка з оливковими та фруктовими деревами, тому земля і сад нам дуже близькі.\n\nПідкажіть, будь ласка, де краще взяти садовий інвентар на старт і як у вас заведено допомагати на толоках?",
+                likes: 112,
+                liked: false,
+                comments: [
+                    {
+                        author: "Тетяна Ковальчук",
+                        initials: "ТК",
+                        avatarClass: "purple",
+                        text: "Ласкаво просимо, Тареку! У нас є зайві граблі, відра й сапи — заходьте після обіду на Садову, усе покажемо."
+                    },
+                    {
+                        author: "Галина Миколаївна",
+                        initials: "ГМ",
+                        avatarClass: "green",
+                        text: "Як садівник садівнику кажу — навесні ще й живцями яблунь поділимося! 😊"
+                    }
+                ]
+            }
+        ];
 
-            <div class="post-stats">
-                <span id="likes-count-1">👍 ❤️ 64</span>
-                <span id="comments-count-1">4 коментарі</span>
-            </div>
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
 
-            <div class="post-actions">
-                <button class="action-btn" onclick="toggleLike(1, this)">👍 Подобається</button>
-                <button class="action-btn" onclick="focusInput(1)">💬 Коментувати</button>
-            </div>
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
 
-            <div class="comments-section" id="comments-list-1">
-                <div class="comment">
-                    <div class="avatar green">ГМ</div>
-                    <div class="comment-bubble">
-                        <div class="comment-author">Галина Миколаївна</div>
-                        <div class="comment-text">Та й правильно! Хати стоять пусткою, бур'янами заростають. А так хоч дим із димарів піде, та й у школі класи доукомплектують.</div>
-                    </div>
-                </div>
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            box.textContent = msg;
+            box.classList.add("show");
+            setTimeout(() => box.classList.remove("show"), 2600);
+        }
 
-                <div class="comment">
-                    <div class="avatar orange">ОП</div>
-                    <div class="comment-bubble">
-                        <div class="comment-author">Олег Петренко</div>
-                        <div class="comment-text">А як ми з ними спілкуватися будемо? Хтось із них знає українську чи хоча б англійську? І чи підключили вже світло в хаті біля ставка?</div>
-                    </div>
-                </div>
+        function toggleJoin() {
+            isJoined = !isJoined;
+            const btn = document.getElementById("joinBtn");
+            const btnText = document.getElementById("joinBtnText");
+            const memberText = document.getElementById("memberCountText");
 
-                <div class="comment">
-                    <div class="avatar">СР</div>
-                    <div class="comment-bubble">
-                        <div class="comment-author">Шевченківська сільська рада</div>
-                        <div class="comment-text">Олеже, з ними приїде перекладач на перший час, а в школі організують мовні курси. Електрику та воду в усіх будинках уже перевірили.</div>
-                    </div>
-                </div>
+            if (isJoined) {
+                membersCount++;
+                btn.classList.remove("btn-primary-fb");
+                btn.classList.add("btn-secondary-fb", "joined");
+                btnText.textContent = "Приєднався(-лася)";
+                showToast("Ви приєдналися до групи «Сучасне Шевченкове»");
+            } else {
+                membersCount--;
+                btn.classList.remove("btn-secondary-fb", "joined");
+                btn.classList.add("btn-primary-fb");
+                btnText.textContent = "Приєднатися до групи";
+                showToast("Ви вийшли з групи");
+            }
+            memberText.textContent = `${formatNumber(membersCount)} учасників`;
+        }
 
-                <div class="comment">
-                    <div class="avatar purple">ТК</div>
-                    <div class="comment-bubble">
-                        <div class="comment-author">Тетяна Ковальчук</div>
-                        <div class="comment-text">У мене залишилися дитячі речі та тро
+        function sharePage() {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(window.location.href).catch(() => {});
+            }
+            showToast("Посилання на сторінку скопійовано для AO3!");
+        }
+
+        function switchSubTab(tab) {
+            const aboutBtn = document.getElementById("tabAboutBtn");
+            const feedBtn = document.getElementById("tabFeedBtn");
+            const aboutCol = document.getElementById("aboutColumn");
+            const feedCol = document.getElementById("feedColumn");
+
+            if (tab === "about") {
+                aboutBtn.classList.add("active");
+                feedBtn.classList.remove("active");
+                if (window.innerWidth <= 840) {
+                    aboutCol.classList.remove("hidden");
+                    feedCol.classList.add("hidden");
+                }
+            } else {
+                feedBtn.classList.add("active
