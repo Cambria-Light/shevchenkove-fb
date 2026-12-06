@@ -858,7 +858,7 @@
                 time: "2 год",
                 image: "",
                 imageAlt: "",
-                content: "Важливі новини громади села Шевченкове!\n\nОскільки багато місцевих жителів виїхало з села, у нас залишилося чимало пустих хат — їх планують віддати мігрантам із Сирії.\n\nВодночас місцевий активіст Василь Шминда пропонує запросити ще й північних корейців, аргументуючи це тим, що таким чином у громаді зменшиться кількість бродячих собак.\n\nЩо думають жителі Шевченкового з цього приводу? Діліться думками в коментарях!",
+                contentHTML: "Важливі новини громади села Шевченкове!\n\nОскільки багато місцевих жителів виїхало з села, у нас залишилося чимало пустих хат — їх планують віддати мігрантам із Сирії. За попередніми обговореннями, сирійські родини оселяться в покинутих будинках, підлатають двори та городи, а також планують працювати: допомагати на сільгоспроботах, доглядати за худобою й землею, братися за ремонтні чи будівельні справи та підтримувати життя в громаді, щоб хати не стояли пусткою і не заростали бур'янами. <strong>На період адаптації Шевченківська ОТГ буде виділяти соціальні виплати біженцям із бюджету.</strong>\n\nЩо думають жителі Шевченкового з цього приводу? Діліться думками в коментарях!",
                 likes: 118,
                 liked: false,
                 comments: [
@@ -867,7 +867,7 @@
                         initials: "ВШ",
                         avatarClass: "orange",
                         avatarImg: "",
-                        text: "А що, я від своїх слів не відмовляюся! Пусті хати треба заселяти, а з бродячими собаками по селу вже давно треба щось вирішувати."
+                        text: "А я маю свою пропозицію: крім сирійців, варто запросити ще й північних корейців — так у громаді зменшиться кількість бродячих собак."
                     },
                     {
                         author: "Галина Миколаївна",
@@ -942,13 +942,25 @@
         }
 
         function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, tag => ({
+            return String(str).replace(/[&<>'"]/g, tag => ({
                 '&': '&amp;',
                 '<': '&lt;',
                 '>': '&gt;',
                 "'": '&#39;',
                 '"': '&quot;'
             }[tag]));
+        }
+
+        function formatPostBody(post) {
+            if (post.contentHTML) {
+                return post.contentHTML;
+            }
+            return escapeHTML(post.content || "");
+        }
+
+        function getPlainText(post) {
+            if (post.content) return post.content;
+            return (post.contentHTML || "").replace(/<[^>]*>/g, "");
         }
 
         function showToast(msg) {
@@ -1149,7 +1161,8 @@
 
             const filtered = posts.filter(post => {
                 if (!query) return true;
-                const inPost = post.author.toLowerCase().includes(query) || post.content.toLowerCase().includes(query);
+                const plainPostText = getPlainText(post).toLowerCase();
+                const inPost = post.author.toLowerCase().includes(query) || plainPostText.includes(query);
                 const inComments = post.comments.some(c => c.author.toLowerCase().includes(query) || c.text.toLowerCase().includes(query));
                 return inPost || inComments;
             });
@@ -1187,7 +1200,7 @@
                             </div>
                         </div>
 
-                        <div class="post-content">${escapeHTML(post.content)}</div>
+                        <div class="post-content">${formatPostBody(post)}</div>
                         ${mediaHTML}
 
                         <div class="post-stats">
